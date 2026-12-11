@@ -50,7 +50,7 @@ nav button.active{color:#665cdd}
     <p class="subtitle" style="text-align:center">Ton univers personnel commence ici ð</p>
     <div class="auth-tabs">
       <button id="loginTab" class="selected" type="button">Connexion</button>
-      <button id="signupTab" type="button" class="secondary">CrÃ©er un compte</button>
+      <button id="signupTab" type="button" class="secondary">Créer un compte</button>
     </div>
     <form id="authForm">
       <label for="authName" id="nameLabel" hidden>Ton pseudo</label>
@@ -61,9 +61,9 @@ nav button.active{color:#665cdd}
       <input id="authPassword" type="password" placeholder="6 caractÃ¨res minimum" autocomplete="current-password" minlength="6" required>
       <button id="authSubmit" type="submit" style="width:100%;margin-top:8px">Se connecter</button>
     </form>
-    <button id="forgotPassword" class="ghost" type="button" style="width:100%">Mot de passe oubliÃ© ?</button>
+    <button id="forgotPassword" class="ghost" type="button" style="width:100%">Mot de passe oublié ?</button>
     <p id="authMessage" role="status" aria-live="polite"></p>
-    <p style="font-size:12px;color:#85899c;text-align:center">En crÃ©ant un compte, tu pourras retrouver ton espace Momento sur tes appareils.</p>
+    <p style="font-size:12px;color:#85899c;text-align:center">En créant un compte, tu pourras retrouver ton espace Momento sur tes appareils.</p>
   </div>
 </div>
 
@@ -72,7 +72,7 @@ nav button.active{color:#665cdd}
   <div class="logo">Momento.</div>
   <div class="top-actions">
     <div id="headerAvatar" class="avatar">M</div>
-    <button id="logoutButton" class="secondary" type="button">DÃ©connexion</button>
+    <button id="logoutButton" class="secondary" type="button">Déconnexion</button>
   </div>
 </header>
 
@@ -81,51 +81,51 @@ nav button.active{color:#665cdd}
   <h1>Bonjour <span id="welcomeName">ð</span></h1>
   <p class="subtitle">Bienvenue dans ton univers Momento.</p>
   <div class="highlight">
-    <h2>Ta journÃ©e commence ici â¨</h2>
-    <p>Organise tes journÃ©es et partage tes meilleurs moments.</p>
+    <h2>Ta journée commence ici â¨</h2>
+    <p>Organise tes journées et partage tes meilleurs moments.</p>
   </div>
   <div class="card">
-    <div class="section-title"><h2>Mes tÃ¢ches</h2><span>â</span></div>
+    <div class="section-title"><h2>Mes tâches</h2><span>â</span></div>
     <div id="tasks"></div>
     <input id="taskInput" placeholder="Ajouter une tÃ¢che..." maxlength="160">
     <button onclick="addTask()">+ Ajouter</button>
   </div>
   <div class="card">
     <h2>Ton espace personnel</h2>
-    <p>Un endroit pour organiser tes idÃ©es, tes projets et tes journÃ©es.</p>
+    <p>Un endroit pour organiser tes idées, tes projets et tes journées.</p>
   </div>
 </section>
 
 <section id="community" class="page">
-  <h1>CommunautÃ© ð</h1>
-  <p class="subtitle">Les moments partagÃ©s avec les autres.</p>
+  <h1>Communauté</h1>
+  <p class="subtitle">Les moments partagés avec les autres.</p>
   <div class="card">
     <h2>Quoi de neuf ?</h2>
     <input id="postInput" placeholder="Partage un moment..." maxlength="500">
     <button onclick="addPost()">Publier</button>
-    <p class="subtitle" style="font-size:12px">Pour le moment, les publications restent affichÃ©es dans cette session uniquement.</p>
+    <p class="subtitle" style="font-size:12px">Pour le moment, les publications restent affichées dans cette session uniquement.</p>
   </div>
   <div id="posts">
     <div class="card post">
       <strong>Bienvenue sur Momento !</strong>
-      <p>Un nouvel espace pour partager, Ã©changer et profiter des petits moments de la vie. â¨</p>
+      <p>Un nouvel espace pour partager, échanger et profiter des petits moments de la vie. â¨</p>
       <small>Publication officielle</small>
     </div>
   </div>
 </section>
 
 <section id="calendar" class="page">
-  <h1>Mon organisation ð</h1>
-  <p class="subtitle">PrÃ©pare tes prochaines journÃ©es.</p>
+  <h1>Mon organisation</h1>
+  <p class="subtitle">Prépare tes prochaines journées.</p>
   <div class="card">
     <h2>Aujourd'hui</h2>
     <p id="today"></p>
-    <p>Ton calendrier personnel arrive bientÃ´t !</p>
+    <p>Ton calendrier personnel arrive bientôt !</p>
   </div>
 </section>
 
 <section id="profile" class="page">
-  <h1>Mon profil ð¤</h1>
+  <h1>Mon profil ¤</h1>
   <div class="card">
     <div id="profileAvatar" class="avatar">M</div>
     <h2 id="profileName">Mon espace Momento</h2>
@@ -237,7 +237,7 @@ authForm.addEventListener('submit', async (event) => {
   const email = authEmail.value.trim();
   const password = authPassword.value;
   authSubmit.disabled = true;
-  setAuthMessage(authMode === 'signup' ? 'CrÃ©ation du compte...' : 'Connexion en cours...');
+  setAuthMessage(authMode === 'signup' ? 'Création du compte...' : 'Connexion en cours...');
   try {
     if (authMode === 'signup') {
       const displayName = authName.value.trim();
@@ -248,18 +248,18 @@ authForm.addEventListener('submit', async (event) => {
       });
       if (error) throw error;
       if (data.session) {
-        setAuthMessage('Compte crÃ©Ã© ! Bienvenue sur Momento ð');
+        setAuthMessage('Compte créé ! Bienvenue sur Momento.');
       } else {
-        setAuthMessage('Compte crÃ©Ã© ! VÃ©rifie ta boÃ®te e-mail pour confirmer ton adresse, puis connecte-toi.');
+        setAuthMessage('Compte créé ! Vérifie ta boite e-mail pour confirmer ton adresse, puis connecte-toi.');
         setAuthMode('login');
       }
     } else {
       const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      setAuthMessage('Connexion rÃ©ussie !');
+      setAuthMessage('Connexion réussie !');
     }
   } catch (error) {
-    setAuthMessage(error.message || 'Une erreur est survenue. RÃ©essaie.', true);
+    setAuthMessage(error.message || 'Une erreur est survenue. Réessaie.', true);
   } finally {
     authSubmit.disabled = false;
   }
@@ -269,7 +269,7 @@ forgotPassword.addEventListener('click', async () => {
   if (!supabaseClient) return;
   const email = authEmail.value.trim();
   if (!email) {
-    setAuthMessage('Saisis ton adresse e-mail pour recevoir le lien de rÃ©initialisation.', true);
+    setAuthMessage('Saisis ton adresse e-mail pour recevoir le lien de réinitialisation.', true);
     authEmail.focus();
     return;
   }
@@ -279,7 +279,7 @@ forgotPassword.addEventListener('click', async () => {
       redirectTo: window.location.origin + window.location.pathname
     });
     if (error) throw error;
-    setAuthMessage('Si un compte existe pour cette adresse, un e-mail de rÃ©initialisation va Ãªtre envoyÃ©.');
+    setAuthMessage('Si un compte existe pour cette adresse, un e-mail de réinitialisation va être envoyé.');
   } catch (error) {
     setAuthMessage(error.message || 'Impossible dâenvoyer le lien.', true);
   } finally {
@@ -333,11 +333,11 @@ function addPost() {
   const card = document.createElement('div');
   card.className = 'card post';
   const title = document.createElement('strong');
-  title.textContent = 'Mon moment ð';
+  title.textContent = 'Mon momento';
   const content = document.createElement('p');
   content.textContent = input.value.trim();
   const date = document.createElement('small');
-  date.textContent = 'Ã lâinstant';
+  date.textContent = 'A l'instant';
   card.append(title, content, date);
   document.getElementById('posts').prepend(card);
   input.value = '';
@@ -354,7 +354,7 @@ document.getElementById('today').textContent = new Date().toLocaleDateString('fr
 
 (async function initMomento() {
   try {
-    if (!window.supabase?.createClient) throw new Error('La bibliothÃ¨que Supabase ne se charge pas. VÃ©rifie ta connexion internet.');
+    if (!window.supabase?.createClient) throw new Error('La bibliothèque Supabase ne se charge pas. Vérifie ta connexion internet.');
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (session?.user) showApp(session.user);
@@ -366,7 +366,7 @@ document.getElementById('today').textContent = new Date().toLocaleDateString('fr
     });
   } catch (error) {
     authGate.hidden = false;
-    setAuthMessage(error.message || 'Impossible de dÃ©marrer Momento.', true);
+    setAuthMessage(error.message || 'Impossible de démarrer Momento.', true);
   }
 })();
 </script>
