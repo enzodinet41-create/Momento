@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -47,7 +48,7 @@ nav button.active{color:#665cdd}
 <div id="authGate">
   <div class="auth-card">
     <div class="auth-logo">Momento.</div>
-    <p class="subtitle" style="text-align:center">Ton univers personnel commence ici ð</p>
+    <p class="subtitle" style="text-align:center">Ton univers personnel commence ici 💜</p>
     <div class="auth-tabs">
       <button id="loginTab" class="selected" type="button">Connexion</button>
       <button id="signupTab" type="button" class="secondary">Créer un compte</button>
@@ -58,7 +59,7 @@ nav button.active{color:#665cdd}
       <label for="authEmail">Adresse e-mail</label>
       <input id="authEmail" type="email" placeholder="exemple@email.com" autocomplete="email" required>
       <label for="authPassword">Mot de passe</label>
-      <input id="authPassword" type="password" placeholder="6 caractÃ¨res minimum" autocomplete="current-password" minlength="6" required>
+      <input id="authPassword" type="password" placeholder="6 caractères minimum" autocomplete="current-password" minlength="6" required>
       <button id="authSubmit" type="submit" style="width:100%;margin-top:8px">Se connecter</button>
     </form>
     <button id="forgotPassword" class="ghost" type="button" style="width:100%">Mot de passe oublié ?</button>
@@ -78,16 +79,16 @@ nav button.active{color:#665cdd}
 
 <main>
 <section id="home" class="page active">
-  <h1>Bonjour <span id="welcomeName">ð</span></h1>
+  <h1>Bonjour <span id="welcomeName">👋</span></h1>
   <p class="subtitle">Bienvenue dans ton univers Momento.</p>
   <div class="highlight">
-    <h2>Ta journée commence ici â¨</h2>
+    <h2>Ta journée commence ici ✨</h2>
     <p>Organise tes journées et partage tes meilleurs moments.</p>
   </div>
   <div class="card">
-    <div class="section-title"><h2>Mes tâches</h2><span>â</span></div>
+    <div class="section-title"><h2>Mes tâches</h2><span>✓</span></div>
     <div id="tasks"></div>
-    <input id="taskInput" placeholder="Ajouter une tÃ¢che..." maxlength="160">
+    <input id="taskInput" placeholder="Ajouter une tâche..." maxlength="160">
     <button onclick="addTask()">+ Ajouter</button>
   </div>
   <div class="card">
@@ -97,7 +98,7 @@ nav button.active{color:#665cdd}
 </section>
 
 <section id="community" class="page">
-  <h1>Communauté</h1>
+  <h1>Communauté 💜</h1>
   <p class="subtitle">Les moments partagés avec les autres.</p>
   <div class="card">
     <h2>Quoi de neuf ?</h2>
@@ -108,14 +109,14 @@ nav button.active{color:#665cdd}
   <div id="posts">
     <div class="card post">
       <strong>Bienvenue sur Momento !</strong>
-      <p>Un nouvel espace pour partager, échanger et profiter des petits moments de la vie. â¨</p>
+      <p>Un nouvel espace pour partager, échanger et profiter des petits moments de la vie. ✨</p>
       <small>Publication officielle</small>
     </div>
   </div>
 </section>
 
 <section id="calendar" class="page">
-  <h1>Mon organisation</h1>
+  <h1>Mon organisation 🗓️</h1>
   <p class="subtitle">Prépare tes prochaines journées.</p>
   <div class="card">
     <h2>Aujourd'hui</h2>
@@ -125,7 +126,7 @@ nav button.active{color:#665cdd}
 </section>
 
 <section id="profile" class="page">
-  <h1>Mon profil ¤</h1>
+  <h1>Mon profil 👤</h1>
   <div class="card">
     <div id="profileAvatar" class="avatar">M</div>
     <h2 id="profileName">Mon espace Momento</h2>
@@ -136,10 +137,10 @@ nav button.active{color:#665cdd}
 </main>
 
 <nav>
-  <button class="active" onclick="showPage('home',this)">ð <br>Accueil</button>
-  <button onclick="showPage('community',this)">ð¬<br>Amis</button>
-  <button onclick="showPage('calendar',this)">ð<br>Agenda</button>
-  <button onclick="showPage('profile',this)">ð¤<br>Profil</button>
+  <button class="active" onclick="showPage('home',this)">🏠<br>Accueil</button>
+  <button onclick="showPage('community',this)">💬<br>Amis</button>
+  <button onclick="showPage('calendar',this)">📅<br>Agenda</button>
+  <button onclick="showPage('profile',this)">👤<br>Profil</button>
 </nav>
 </div>
 
@@ -147,8 +148,8 @@ nav button.active{color:#665cdd}
 <script>
 /*
  * Momento V2 - Authentification Supabase
- * La clÃ© publishable est destinÃ©e au navigateur.
- * La sÃ©curitÃ© des donnÃ©es doit toujours Ãªtre assurÃ©e par les policies RLS.
+ * La clé publishable est destinée au navigateur.
+ * La sécurité des données doit toujours être assurée par les policies RLS.
  */
 const SUPABASE_URL = "https://rwdjbyiktqdgxkavckwi.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_d5_WLPu5ap0ozzZfTDxH3A_K6V7FeW0";
@@ -182,7 +183,7 @@ function setAuthMode(mode) {
   nameLabel.hidden = !signup;
   authName.required = signup;
   authPassword.autocomplete = signup ? 'new-password' : 'current-password';
-  authSubmit.textContent = signup ? 'CrÃ©er mon compte' : 'Se connecter';
+  authSubmit.textContent = signup ? 'Créer mon compte' : 'Se connecter';
   loginTab.classList.toggle('selected', !signup);
   signupTab.classList.toggle('selected', signup);
   loginTab.classList.toggle('secondary', signup);
@@ -200,14 +201,14 @@ function showApp(user) {
   const email = user.email || '';
   const fallbackName = email ? email.split('@')[0] : 'Mon profil';
   const displayName = user.user_metadata?.display_name || fallbackName;
-  document.getElementById('welcomeName').textContent = displayName + ' ð';
+  document.getElementById('welcomeName').textContent = displayName + ' 👋';
   document.getElementById('profileName').textContent = displayName;
   document.getElementById('profileEmail').textContent = email;
   const initial = (displayName.trim()[0] || 'M').toUpperCase();
   document.getElementById('headerAvatar').textContent = initial;
   document.getElementById('profileAvatar').textContent = initial;
 
-  // Les tÃ¢ches locales sont isolÃ©es par compte sur cet appareil.
+  // Les tâches locales sont isolées par compte sur cet appareil.
   const storageKey = `momentoTasks:${user.id}`;
   try { tasks = JSON.parse(localStorage.getItem(storageKey) || '[]'); }
   catch { tasks = []; }
@@ -223,7 +224,7 @@ function hideApp() {
   setAuthMode('login');
 }
 async function ensureProfile(user, displayName) {
-  // CrÃ©e le profil lors de la premiÃ¨re connexion si aucun trigger SQL ne l'a dÃ©jÃ  crÃ©Ã©.
+  // Crée le profil lors de la première connexion si aucun trigger SQL ne l'a déjà créé.
   // L'upsert respecte la policy RLS auth.uid() = id.
   const { error } = await supabaseClient
     .from('profiles')
@@ -250,7 +251,7 @@ authForm.addEventListener('submit', async (event) => {
       if (data.session) {
         setAuthMessage('Compte créé ! Bienvenue sur Momento.');
       } else {
-        setAuthMessage('Compte créé ! Vérifie ta boite e-mail pour confirmer ton adresse, puis connecte-toi.');
+        setAuthMessage('Compte créé ! Vérifie ta boîte e-mail pour confirmer ton adresse, puis connecte-toi.');
         setAuthMode('login');
       }
     } else {
@@ -281,7 +282,7 @@ forgotPassword.addEventListener('click', async () => {
     if (error) throw error;
     setAuthMessage('Si un compte existe pour cette adresse, un e-mail de réinitialisation va être envoyé.');
   } catch (error) {
-    setAuthMessage(error.message || 'Impossible dâenvoyer le lien.', true);
+    setAuthMessage(error.message || 'Impossible d’envoyer le lien.', true);
   } finally {
     forgotPassword.disabled = false;
   }
@@ -306,7 +307,7 @@ function renderTasks() {
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
     checkbox.checked = !!task.done;
-    checkbox.setAttribute('aria-label', 'Terminer la tÃ¢che');
+    checkbox.setAttribute('aria-label', 'Terminer la tâche');
     checkbox.onchange = () => {
       tasks[index].done = checkbox.checked;
       saveTasks();
@@ -333,11 +334,11 @@ function addPost() {
   const card = document.createElement('div');
   card.className = 'card post';
   const title = document.createElement('strong');
-  title.textContent = 'Mon momento';
+  title.textContent = 'Mon momento 💜';
   const content = document.createElement('p');
   content.textContent = input.value.trim();
   const date = document.createElement('small');
-  date.textContent = 'A l'instant';
+  date.textContent = "À l'instant";
   card.append(title, content, date);
   document.getElementById('posts').prepend(card);
   input.value = '';
