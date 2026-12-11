@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,381 +5,370 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <title>Momento</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #f7f8fc;
-  color: #20243a;
-}
-
-header {
-  background: white;
-  padding: 22px 20px;
-  border-bottom: 1px solid #eceef4;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-  color: #6259d9;
-}
-
-.avatar {
-  background: #e9e7ff;
-  color: #6259d9;
-  border-radius: 50%;
-  padding: 11px;
-  font-weight: bold;
-}
-
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 22px 17px 100px;
-}
-
-h1 {
-  font-size: 27px;
-  margin-bottom: 5px;
-}
-
-.subtitle {
-  color: #85899c;
-  margin-top: 0;
-}
-
-.card {
-  background: white;
-  padding: 19px;
-  border-radius: 19px;
-  margin: 18px 0;
-  box-shadow: 0 3px 15px #20243a08;
-}
-
-.highlight {
-  background: linear-gradient(130deg,#7168e8,#a49bf9);
-  color: white;
-  padding: 25px;
-  border-radius: 21px;
-}
-
-.highlight p {
-  opacity: .9;
-}
-
-.section-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.section-title h2 {
-  font-size: 19px;
-}
-
-input {
-  width: 100%;
-  border: 1px solid #e6e7ef;
-  padding: 14px;
-  border-radius: 12px;
-  font-size: 15px;
-  margin: 8px 0;
-}
-
-button {
-  border: 0;
-  border-radius: 12px;
-  background: #665cdd;
-  color: white;
-  padding: 13px 17px;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.task {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid #f0f0f5;
-}
-
-.task input {
-  width: 19px;
-  margin: 0;
-}
-
-.done {
-  text-decoration: line-through;
-  color: #999;
-}
-
-.post {
-  line-height: 1.6;
-}
-
-.post small {
-  color: #999;
-}
-
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  border-top: 1px solid #eceef4;
-  display: flex;
-  justify-content: space-around;
-  padding: 13px 5px;
-}
-
-nav button {
-  background: transparent;
-  color: #85899c;
-  padding: 9px;
-}
-
-nav button.active {
-  color: #665cdd;
-}
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7f8fc;color:#20243a}
+header{background:white;padding:18px 20px;border-bottom:1px solid #eceef4;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:25px;font-weight:800;color:#6259d9}
+.avatar{background:#e9e7ff;color:#6259d9;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-weight:bold;flex:none}
+main{max-width:650px;margin:auto;padding:22px 17px 100px}
+h1{font-size:27px;margin-bottom:5px}.subtitle{color:#85899c;margin-top:0}
+.card{background:white;padding:19px;border-radius:19px;margin:18px 0;box-shadow:0 3px 15px #20243a08}
+.highlight{background:linear-gradient(130deg,#7168e8,#a49bf9);color:white;padding:25px;border-radius:21px}
+.highlight p{opacity:.9}.section-title{display:flex;justify-content:space-between;align-items:center}.section-title h2{font-size:19px}
+input{width:100%;border:1px solid #e6e7ef;padding:14px;border-radius:12px;font-size:15px;margin:8px 0;background:white;color:#20243a}
+button{border:0;border-radius:12px;background:#665cdd;color:white;padding:13px 17px;font-weight:600;font-size:14px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button.secondary{background:#efeffb;color:#5148bd}
+button.ghost{background:transparent;color:#665cdd;padding:8px}
+.task{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f5}
+.task input{width:19px;margin:0}.done{text-decoration:line-through;color:#999}
+.post{line-height:1.6}.post small{color:#999}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eceef4;display:flex;justify-content:space-around;padding:13px 5px;z-index:5}
+nav button{background:transparent;color:#85899c;padding:9px}
+nav button.active{color:#665cdd}
+.page{display:none}.page.active{display:block}
+#authGate{position:fixed;inset:0;background:#f7f8fc;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.auth-card{width:100%;max-width:420px;background:white;padding:26px;border-radius:22px;box-shadow:0 8px 35px #20243a12}
+.auth-logo{text-align:center;font-size:30px;font-weight:800;color:#6259d9;margin-bottom:6px}
+.auth-tabs{display:flex;gap:8px;margin:20px 0 10px}.auth-tabs button{flex:1}
+.auth-tabs button.selected{background:#665cdd;color:white}
+.auth-tabs button:not(.selected){background:#efeffb;color:#5148bd}
+#authMessage{min-height:22px;color:#6259d9;font-size:14px;line-height:1.4;margin:8px 0}
+#authMessage.error{color:#b42318}
+#appShell[hidden],#authGate[hidden]{display:none!important}
+.profile-email{color:#85899c;font-size:14px;overflow-wrap:anywhere}
+.top-actions{display:flex;align-items:center;gap:10px}
+@media(min-width:700px){main{padding-top:28px}}
 </style>
 </head>
-
 <body>
 
+<div id="authGate">
+  <div class="auth-card">
+    <div class="auth-logo">Momento.</div>
+    <p class="subtitle" style="text-align:center">Ton univers personnel commence ici ð</p>
+    <div class="auth-tabs">
+      <button id="loginTab" class="selected" type="button">Connexion</button>
+      <button id="signupTab" type="button" class="secondary">CrÃ©er un compte</button>
+    </div>
+    <form id="authForm">
+      <label for="authName" id="nameLabel" hidden>Ton pseudo</label>
+      <input id="authName" type="text" placeholder="Ton pseudo" autocomplete="nickname" hidden>
+      <label for="authEmail">Adresse e-mail</label>
+      <input id="authEmail" type="email" placeholder="exemple@email.com" autocomplete="email" required>
+      <label for="authPassword">Mot de passe</label>
+      <input id="authPassword" type="password" placeholder="6 caractÃ¨res minimum" autocomplete="current-password" minlength="6" required>
+      <button id="authSubmit" type="submit" style="width:100%;margin-top:8px">Se connecter</button>
+    </form>
+    <button id="forgotPassword" class="ghost" type="button" style="width:100%">Mot de passe oubliÃ© ?</button>
+    <p id="authMessage" role="status" aria-live="polite"></p>
+    <p style="font-size:12px;color:#85899c;text-align:center">En crÃ©ant un compte, tu pourras retrouver ton espace Momento sur tes appareils.</p>
+  </div>
+</div>
+
+<div id="appShell" hidden>
 <header>
   <div class="logo">Momento.</div>
-  <div class="avatar">M</div>
+  <div class="top-actions">
+    <div id="headerAvatar" class="avatar">M</div>
+    <button id="logoutButton" class="secondary" type="button">DÃ©connexion</button>
+  </div>
 </header>
 
 <main>
-
 <section id="home" class="page active">
-  <h1>Bonjour 👋</h1>
-  <p class="subtitle">
-    Bienvenue dans ton univers Momento.
-  </p>
-
+  <h1>Bonjour <span id="welcomeName">ð</span></h1>
+  <p class="subtitle">Bienvenue dans ton univers Momento.</p>
   <div class="highlight">
-    <h2>Ta journée commence ici ✨</h2>
-    <p>
-      Organise tes journées et partage tes meilleurs moments.
-    </p>
+    <h2>Ta journÃ©e commence ici â¨</h2>
+    <p>Organise tes journÃ©es et partage tes meilleurs moments.</p>
   </div>
-
   <div class="card">
-    <div class="section-title">
-      <h2>Mes tâches</h2>
-      <span>✓</span>
-    </div>
-
+    <div class="section-title"><h2>Mes tÃ¢ches</h2><span>â</span></div>
     <div id="tasks"></div>
-
-    <input id="taskInput" placeholder="Ajouter une tâche...">
+    <input id="taskInput" placeholder="Ajouter une tÃ¢che..." maxlength="160">
     <button onclick="addTask()">+ Ajouter</button>
   </div>
-
   <div class="card">
     <h2>Ton espace personnel</h2>
-    <p>
-      Un endroit pour organiser tes idées,
-      tes projets et tes journées.
-    </p>
+    <p>Un endroit pour organiser tes idÃ©es, tes projets et tes journÃ©es.</p>
   </div>
 </section>
 
 <section id="community" class="page">
-  <h1>Communauté 💜</h1>
-  <p class="subtitle">
-    Les moments partagés avec les autres.
-  </p>
-
+  <h1>CommunautÃ© ð</h1>
+  <p class="subtitle">Les moments partagÃ©s avec les autres.</p>
   <div class="card">
     <h2>Quoi de neuf ?</h2>
-    <input id="postInput" placeholder="Partage un moment...">
+    <input id="postInput" placeholder="Partage un moment..." maxlength="500">
     <button onclick="addPost()">Publier</button>
+    <p class="subtitle" style="font-size:12px">Pour le moment, les publications restent affichÃ©es dans cette session uniquement.</p>
   </div>
-
   <div id="posts">
     <div class="card post">
       <strong>Bienvenue sur Momento !</strong>
-      <p>
-        Un nouvel espace pour partager,
-        échanger et profiter des petits moments de la vie. ✨
-      </p>
+      <p>Un nouvel espace pour partager, Ã©changer et profiter des petits moments de la vie. â¨</p>
       <small>Publication officielle</small>
     </div>
   </div>
 </section>
 
 <section id="calendar" class="page">
-  <h1>Mon organisation 📅</h1>
-  <p class="subtitle">
-    Prépare tes prochaines journées.
-  </p>
-
+  <h1>Mon organisation ð</h1>
+  <p class="subtitle">PrÃ©pare tes prochaines journÃ©es.</p>
   <div class="card">
     <h2>Aujourd'hui</h2>
     <p id="today"></p>
-    <p>Ton calendrier personnel arrive bientôt !</p>
+    <p>Ton calendrier personnel arrive bientÃ´t !</p>
   </div>
 </section>
 
 <section id="profile" class="page">
-  <h1>Mon profil 👤</h1>
-
+  <h1>Mon profil ð¤</h1>
   <div class="card">
-    <div class="avatar">M</div>
-    <h2>Mon espace Momento</h2>
-    <p>
-      Ton profil personnel sera bientôt disponible.
-    </p>
+    <div id="profileAvatar" class="avatar">M</div>
+    <h2 id="profileName">Mon espace Momento</h2>
+    <p id="profileEmail" class="profile-email"></p>
+    <p>Ton profil personnel Momento.</p>
   </div>
 </section>
-
 </main>
 
 <nav>
-  <button class="active" onclick="showPage('home',this)">
-    🏠<br>Accueil
-  </button>
-
-  <button onclick="showPage('community',this)">
-    💬<br>Amis
-  </button>
-
-  <button onclick="showPage('calendar',this)">
-    📅<br>Agenda
-  </button>
-
-  <button onclick="showPage('profile',this)">
-    👤<br>Profil
-  </button>
+  <button class="active" onclick="showPage('home',this)">ð <br>Accueil</button>
+  <button onclick="showPage('community',this)">ð¬<br>Amis</button>
+  <button onclick="showPage('calendar',this)">ð<br>Agenda</button>
+  <button onclick="showPage('profile',this)">ð¤<br>Profil</button>
 </nav>
+</div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let tasks = JSON.parse(
-  localStorage.getItem('momentoTasks') || '[]'
-);
+/*
+ * Momento V2 - Authentification Supabase
+ * La clÃ© publishable est destinÃ©e au navigateur.
+ * La sÃ©curitÃ© des donnÃ©es doit toujours Ãªtre assurÃ©e par les policies RLS.
+ */
+const SUPABASE_URL = "https://rwdjbyiktqdgxkavckwi.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_d5_WLPu5ap0ozzZfTDxH3A_K6V7FeW0";
 
-function saveTasks() {
-  localStorage.setItem(
-    'momentoTasks',
-    JSON.stringify(tasks)
-  );
+const authGate = document.getElementById('authGate');
+const appShell = document.getElementById('appShell');
+const authForm = document.getElementById('authForm');
+const authMessage = document.getElementById('authMessage');
+const authName = document.getElementById('authName');
+const nameLabel = document.getElementById('nameLabel');
+const authEmail = document.getElementById('authEmail');
+const authPassword = document.getElementById('authPassword');
+const authSubmit = document.getElementById('authSubmit');
+const loginTab = document.getElementById('loginTab');
+const signupTab = document.getElementById('signupTab');
+const forgotPassword = document.getElementById('forgotPassword');
+
+let supabaseClient = null;
+let authMode = 'login';
+let currentUser = null;
+let tasks = [];
+
+function setAuthMessage(message, isError=false) {
+  authMessage.textContent = message || '';
+  authMessage.classList.toggle('error', isError);
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  const signup = mode === 'signup';
+  authName.hidden = !signup;
+  nameLabel.hidden = !signup;
+  authName.required = signup;
+  authPassword.autocomplete = signup ? 'new-password' : 'current-password';
+  authSubmit.textContent = signup ? 'CrÃ©er mon compte' : 'Se connecter';
+  loginTab.classList.toggle('selected', !signup);
+  signupTab.classList.toggle('selected', signup);
+  loginTab.classList.toggle('secondary', signup);
+  signupTab.classList.toggle('secondary', !signup);
+  forgotPassword.hidden = signup;
+  setAuthMessage('');
+}
+loginTab.addEventListener('click', () => setAuthMode('login'));
+signupTab.addEventListener('click', () => setAuthMode('signup'));
+
+function showApp(user) {
+  currentUser = user;
+  authGate.hidden = true;
+  appShell.hidden = false;
+  const email = user.email || '';
+  const fallbackName = email ? email.split('@')[0] : 'Mon profil';
+  const displayName = user.user_metadata?.display_name || fallbackName;
+  document.getElementById('welcomeName').textContent = displayName + ' ð';
+  document.getElementById('profileName').textContent = displayName;
+  document.getElementById('profileEmail').textContent = email;
+  const initial = (displayName.trim()[0] || 'M').toUpperCase();
+  document.getElementById('headerAvatar').textContent = initial;
+  document.getElementById('profileAvatar').textContent = initial;
+
+  // Les tÃ¢ches locales sont isolÃ©es par compte sur cet appareil.
+  const storageKey = `momentoTasks:${user.id}`;
+  try { tasks = JSON.parse(localStorage.getItem(storageKey) || '[]'); }
+  catch { tasks = []; }
+  renderTasks();
+  ensureProfile(user, displayName);
+}
+function hideApp() {
+  currentUser = null;
+  appShell.hidden = true;
+  authGate.hidden = false;
+  tasks = [];
+  renderTasks();
+  setAuthMode('login');
+}
+async function ensureProfile(user, displayName) {
+  // CrÃ©e le profil lors de la premiÃ¨re connexion si aucun trigger SQL ne l'a dÃ©jÃ  crÃ©Ã©.
+  // L'upsert respecte la policy RLS auth.uid() = id.
+  const { error } = await supabaseClient
+    .from('profiles')
+    .upsert({ id: user.id, display_name: displayName }, { onConflict: 'id', ignoreDuplicates: true });
+  if (error) console.warn('Profil Momento :', error.message);
 }
 
+authForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!supabaseClient) return;
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+  authSubmit.disabled = true;
+  setAuthMessage(authMode === 'signup' ? 'CrÃ©ation du compte...' : 'Connexion en cours...');
+  try {
+    if (authMode === 'signup') {
+      const displayName = authName.value.trim();
+      if (!displayName) throw new Error('Choisis un pseudo.');
+      const { data, error } = await supabaseClient.auth.signUp({
+        email, password,
+        options: { data: { display_name: displayName } }
+      });
+      if (error) throw error;
+      if (data.session) {
+        setAuthMessage('Compte crÃ©Ã© ! Bienvenue sur Momento ð');
+      } else {
+        setAuthMessage('Compte crÃ©Ã© ! VÃ©rifie ta boÃ®te e-mail pour confirmer ton adresse, puis connecte-toi.');
+        setAuthMode('login');
+      }
+    } else {
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      setAuthMessage('Connexion rÃ©ussie !');
+    }
+  } catch (error) {
+    setAuthMessage(error.message || 'Une erreur est survenue. RÃ©essaie.', true);
+  } finally {
+    authSubmit.disabled = false;
+  }
+});
+
+forgotPassword.addEventListener('click', async () => {
+  if (!supabaseClient) return;
+  const email = authEmail.value.trim();
+  if (!email) {
+    setAuthMessage('Saisis ton adresse e-mail pour recevoir le lien de rÃ©initialisation.', true);
+    authEmail.focus();
+    return;
+  }
+  forgotPassword.disabled = true;
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (error) throw error;
+    setAuthMessage('Si un compte existe pour cette adresse, un e-mail de rÃ©initialisation va Ãªtre envoyÃ©.');
+  } catch (error) {
+    setAuthMessage(error.message || 'Impossible dâenvoyer le lien.', true);
+  } finally {
+    forgotPassword.disabled = false;
+  }
+});
+
+document.getElementById('logoutButton').addEventListener('click', async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) setAuthMessage(error.message, true);
+});
+
+function saveTasks() {
+  if (!currentUser) return;
+  localStorage.setItem(`momentoTasks:${currentUser.id}`, JSON.stringify(tasks));
+}
 function renderTasks() {
   const container = document.getElementById('tasks');
+  if (!container) return;
   container.innerHTML = '';
-
   tasks.forEach((task, index) => {
     const row = document.createElement('div');
     row.className = 'task';
-
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
-    checkbox.checked = task.done;
-
+    checkbox.checked = !!task.done;
+    checkbox.setAttribute('aria-label', 'Terminer la tÃ¢che');
     checkbox.onchange = () => {
       tasks[index].done = checkbox.checked;
       saveTasks();
       renderTasks();
     };
-
     const label = document.createElement('span');
     label.textContent = task.text;
-
-    if (task.done) {
-      label.className = 'done';
-    }
-
+    if (task.done) label.className = 'done';
     row.append(checkbox, label);
     container.appendChild(row);
   });
 }
-
 function addTask() {
   const input = document.getElementById('taskInput');
-
-  if (!input.value.trim()) return;
-
-  tasks.push({
-    text: input.value.trim(),
-    done: false
-  });
-
+  if (!currentUser || !input.value.trim()) return;
+  tasks.push({ text: input.value.trim(), done: false });
   input.value = '';
   saveTasks();
   renderTasks();
 }
-
 function addPost() {
   const input = document.getElementById('postInput');
-
   if (!input.value.trim()) return;
-
   const card = document.createElement('div');
   card.className = 'card post';
-
   const title = document.createElement('strong');
-  title.textContent = 'Mon moment 💜';
-
+  title.textContent = 'Mon moment ð';
   const content = document.createElement('p');
   content.textContent = input.value.trim();
-
   const date = document.createElement('small');
-  date.textContent = 'À l’instant';
-
+  date.textContent = 'Ã lâinstant';
   card.append(title, content, date);
-
   document.getElementById('posts').prepend(card);
   input.value = '';
 }
-
 function showPage(id, button) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
-
+  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
+  document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
   button.classList.add('active');
 }
+document.getElementById('today').textContent = new Date().toLocaleDateString('fr-FR', {
+  weekday:'long', day:'numeric', month:'long', year:'numeric'
+});
 
-document.getElementById('today').textContent =
-  new Date().toLocaleDateString('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
+(async function initMomento() {
+  try {
+    if (!window.supabase?.createClient) throw new Error('La bibliothÃ¨que Supabase ne se charge pas. VÃ©rifie ta connexion internet.');
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session?.user) showApp(session.user);
+    else hideApp();
 
-renderTasks();
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) showApp(session.user);
+      else hideApp();
+    });
+  } catch (error) {
+    authGate.hidden = false;
+    setAuthMessage(error.message || 'Impossible de dÃ©marrer Momento.', true);
+  }
+})();
 </script>
-
 </body>
 </html>
